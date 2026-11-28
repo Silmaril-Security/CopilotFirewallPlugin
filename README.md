@@ -36,6 +36,15 @@ immutable release tag.
 
 SilmarilMacOS manages the private runtime configuration at `~/.copilot/silmaril-firewall.json`. `COPILOT_HOME` changes that directory, and `SILMARIL_CONFIG_PATH` selects another file. The plugin uses a file only when it is schema version 1, no larger than 64 KiB, a regular non-symlink file owned by the current user when a process uid is available, with no group or other permissions, and with typed values for the fields it sets. That file is the only configuration source, so `enabled: false` or missing credentials fail open without using `SILMARIL_*` variables. A missing file falls back to those variables, including `SILMARIL_ENABLED`. An invalid file fails open and does not use the environment. The plugin also fails open when the Firewall API is unavailable or the hook runtime hits an error. A failed evidence write does not undo a deny, replacement, or stop already chosen.
 
+### Install prerequisites and supported platforms
+
+The packaged hook entries in `hooks/hooks.json` run `node ./dist/copilot-hook.js <event>` through the `bash` hook command field. Installing and using the plugin therefore requires:
+
+- A POSIX `bash` environment, which is supported on macOS and Linux. The native CI job runs on Ubuntu, and the qualification harness also supports local macOS arm64 runs.
+- Node.js 22.12.0 or newer, available as `node` on the `PATH` of the environment in which Copilot CLI runs hooks. An older Node, or no `node` on that `PATH`, prevents the hook from running, and the hook does not classify events.
+
+Native Windows is out of scope. The packaged hooks define no Windows command field, and no Windows qualification evidence exists. Running the hooks on Windows is unsupported.
+
 ### Classification deadline
 
 The configured timeout bounds the entire classification, including throttling retries and response reads. Classification is capped at 8 seconds to leave time for hook output before the host deadline. Deadline errors follow the existing hook error behavior.
