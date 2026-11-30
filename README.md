@@ -38,6 +38,8 @@ SilmarilMacOS manages the private runtime configuration at `~/.copilot/silmaril-
 
 ### Install prerequisites and supported platforms
 
+These requirements also apply to the published v0.3.7 archive.
+
 The packaged hook entries in `hooks/hooks.json` run `node ./dist/copilot-hook.js <event>` through the `bash` hook command field. Installing and using the plugin therefore requires:
 
 - A POSIX `bash` environment, which is supported on macOS and Linux. The native CI job runs on Ubuntu, and the qualification harness also supports local macOS arm64 runs.
