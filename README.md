@@ -6,28 +6,27 @@ The plugin classifies Copilot model-facing transformed prompts, tool calls, tool
 
 Shadow records that classification without changing Copilot content. Warn preserves content and returns one bounded content-free `additionalContext` warning on the events that support it. The transformed-prompt hook has no native Warn output, so Warn leaves those bytes unchanged and records unsupported warning delivery. Block uses Copilot-native deny and stop responses, replaces malicious tool results with fixed content, and replaces malicious transformed prompts with the same bounded fixed text before they reach the model.
 
-A governance action of `block` is a block candidate even when the prediction is benign. Native deny, replacement, and stop still require block mode and a supported boundary. Warn mode uses the warning instead of a deny, and shadow mode leaves content unchanged.
+Every classification whose `action` is not `allow` is a block candidate, whether the model or a governance policy decided it. Native deny, replacement, and stop still require block mode and a supported boundary. Warn mode uses the warning instead of a deny, and shadow mode leaves content unchanged.
 
 ## Install
 
-Release [v0.3.7](https://github.com/Silmaril-Security/CopilotFirewallPlugin/releases/tag/v0.3.7)
-is the latest published immutable release. Its annotated tag peels to source
-commit [`ced6278e65ef7f4d4201f03d6db7412a48c97e60`](https://github.com/Silmaril-Security/CopilotFirewallPlugin/commit/ced6278e65ef7f4d4201f03d6db7412a48c97e60)
-and targets the GitHub Copilot CLI 1.0.108 `userPromptTransformed` contract.
+Package version 0.4.0 installs from its immutable tag `v0.4.0`. Check the
+repository's [GitHub Releases page](https://github.com/Silmaril-Security/CopilotFirewallPlugin/releases)
+for artifact availability. It targets the GitHub Copilot CLI 1.0.108
+`userPromptTransformed` contract.
 The recorded evidence from the disposable
 [`native-copilot`](docs/NATIVE_QUALIFICATION.md) CI job covers primary and
 resume behavior against the checksum-pinned native 1.0.108 host. It also covers
 FIFO native queueing through the pinned public Copilot SDK
 `session.send({mode: "enqueue"})` JSON-RPC contract. Deterministic handler tests
-alone do not establish native behavior. v0.3.7 bundles `@silmaril-security/sdk`
-0.11.0 with the same registered hooks as v0.3.6. For a reproducible installation
-of the published release, check out v0.3.7 and use Copilot CLI's supported
-local-directory form:
+alone do not establish native behavior. v0.4.0 bundles `@silmaril-security/sdk`
+1.0.0 with the same registered hooks as v0.3.7. For a reproducible installation,
+check out v0.4.0 and use Copilot CLI's supported local-directory form:
 
 ```sh
 git clone https://github.com/Silmaril-Security/CopilotFirewallPlugin.git
 cd CopilotFirewallPlugin
-git checkout --detach v0.3.7
+git checkout --detach v0.4.0
 copilot plugin install .
 ```
 
@@ -38,7 +37,7 @@ SilmarilMacOS manages the private runtime configuration at `~/.copilot/silmaril-
 
 ### Install prerequisites and supported platforms
 
-These requirements also apply to the published v0.3.7 archive.
+These requirements apply to v0.4.0 and to the published v0.3.7 archive.
 
 The packaged hook entries in `hooks/hooks.json` run `node ./dist/copilot-hook.js <event>` through the `bash` hook command field. Installing and using the plugin therefore requires:
 
@@ -63,7 +62,7 @@ npm run typecheck
 npm test
 ```
 
-`npm test` rebuilds `dist/copilot-hook.js` through `scripts/build.mjs`. That file stays committed because `hooks/hooks.json` executes it directly. The bundle includes `@silmaril-security/sdk` 0.11.0.
+`npm test` rebuilds `dist/copilot-hook.js` through `scripts/build.mjs`. That file stays committed because `hooks/hooks.json` executes it directly. The bundle includes `@silmaril-security/sdk` 1.0.0, which calls `/v2/classify` on the configured endpoint and repeats the request on `/classify` when a deployment answers 403, 404, or 405. The configured `apiUrl` is unchanged.
 
 ## Protection boundaries
 
@@ -82,8 +81,8 @@ For a block candidate, the current event behaves as follows:
 
 `userPromptSubmitted` is not registered or classified because command-hook output for that event is ignored and classifying it would duplicate the primary transformed-prompt scan. The compatibility CLI entry point accepts the old event name and returns `{}`. Copilot invokes `userPromptTransformed` once for the primary message and once for every preceding message in a batched submission. Benign, Shadow, Warn, and failed classifications return `{}`, preserving the model-facing bytes exactly. In Block mode only a block candidate returns `modifiedTransformedPrompt`; this replaces model-facing and persisted session-history content but does not reject or handle the turn. Copilot's documented contract replays that stored replacement unchanged on resume.
 
-`agentStop` stays registered, and the handler ignores its payload, including `transcriptPath`. `subagentStop` classifies the current `response`. When `stopHookActive` is true, block mode leaves that response unchanged and sets `blockUnavailable`. Tool events identify a tool, or an MCP tool when the name is `mcp__<server>__<tool>`. Prompt and subagent events identify an agent. The plugin passes that native identity through the SDK's typed governance option. SDK 0.11.0 owns canonical top-level `resource` serialization, including `parent_id` for a recognized MCP tool; governance metadata remains compatibility attribution.
+`agentStop` stays registered, and the handler ignores its payload, including `transcriptPath`. `subagentStop` classifies the current `response`. When `stopHookActive` is true, block mode leaves that response unchanged and sets `blockUnavailable`. Tool events identify a tool, or an MCP tool when the name is `mcp__<server>__<tool>`. Prompt and subagent events identify an agent. The plugin passes that native identity through the SDK's typed governance option. SDK 1.0.0 owns canonical top-level `resource` serialization, including `parent_id` for a recognized MCP tool. Governance metadata remains compatibility attribution.
 
-Local evidence contains fingerprints, decisions, bounded risk metadata, and provenance for producer `CopilotFirewallPlugin` at the plugin version. `policyVersion` and `modelVersion` are copied only from `policy_version` and `model_id` on the classification object. The shipped SDK 0.11.0 result does not include those keys, and it does not copy governance `policyVersion` into local evidence. Local evidence never stores raw prompts, tool arguments, results, responses, or the Mac computer name. The default directory is `$HOME/Library/Application Support/Silmaril/Evidence/incoming`. `SILMARIL_LOCAL_EVENT_DIR`, or `SILMARIL_EVIDENCE_ROOT/incoming`, overrides it.
+Local evidence contains fingerprints, decisions, bounded risk metadata, and provenance for producer `CopilotFirewallPlugin` at the plugin version. It records `confidence` (`very_low`, `low`, `medium`, `high`, `very_high`) and `severity` (`minimal`, `low`, `moderate`, `high`, `critical`) only when the classification carries one of those values, and it does not record a model score or threshold. The risk category comes from the classification `outcome`. Provenance `modelVersion` is the SDK result's `modelId` and `policyVersion` is the governance decision's `policyVersion`, each with control and format characters removed and at most 128 UTF-8 bytes, the limits Silmaril for macOS enforces on ingestion. Either is omitted when the result has none. Local evidence never stores raw prompts, tool arguments, results, responses, or the Mac computer name. The default directory is `$HOME/Library/Application Support/Silmaril/Evidence/incoming`. `SILMARIL_LOCAL_EVENT_DIR`, or `SILMARIL_EVIDENCE_ROOT/incoming`, overrides it.
 
 Classify metadata provenance is plugin-owned: `schema_version` 1, `harness` `copilot`, an optional v4 endpoint id, and on macOS a sanitized ComputerName in `device_name`. Spoofed provenance is replaced. A failed or non-macOS lookup omits `device_name`, and classification still runs.
