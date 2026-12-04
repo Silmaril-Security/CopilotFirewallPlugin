@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.4.0 - Unreleased
+## [0.4.0](https://github.com/Silmaril-Security/CopilotFirewallPlugin/releases/tag/v0.4.0) - 2026-12-01
 
 - Bundle `@silmaril-security/sdk` 1.0.0. It calls `/v2/classify` on the
   configured endpoint and repeats the request on `/classify` when a deployment
