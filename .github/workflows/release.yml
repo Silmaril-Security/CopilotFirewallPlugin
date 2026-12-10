@@ -77,6 +77,12 @@ jobs:
           echo "candidate_name=candidate-$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
           filename="CopilotFirewallPlugin-$VERSION.tar.gz"
           git archive --format=tar.gz --prefix=source/ --output="$RUNNER_TEMP/$filename" "$GITHUB_SHA"
+          changelog=$(tar -xOf "$RUNNER_TEMP/$filename" source/CHANGELOG.md)
+          version_pattern=${VERSION//./[.]}
+          if ! grep -Eq "^## (\[${version_pattern}\]\([^)]+\)|${version_pattern}) - [0-9]{4}-[0-9]{2}-[0-9]{2}$" <<< "$changelog"; then
+            echo "Packaged changelog must have a dated heading for $VERSION." >&2
+            exit 1
+          fi
           digest=$(sha256sum "$RUNNER_TEMP/$filename" | cut -d' ' -f1)
           echo "filename=$filename" >> "$GITHUB_OUTPUT"
           echo "digest=$digest" >> "$GITHUB_OUTPUT"
