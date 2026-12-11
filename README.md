@@ -10,7 +10,7 @@ Every classification whose `action` is not `allow` is a block candidate, whether
 
 ## Install
 
-Package version 0.4.0 installs from its immutable tag `v0.4.0`. Check the
+Once version 0.4.1 is available, install it from its immutable tag `v0.4.1`. Check the
 repository's [GitHub Releases page](https://github.com/Silmaril-Security/CopilotFirewallPlugin/releases)
 for artifact availability. It targets the GitHub Copilot CLI 1.0.108
 `userPromptTransformed` contract.
@@ -21,12 +21,12 @@ FIFO native queueing through the pinned public Copilot SDK
 `session.send({mode: "enqueue"})` JSON-RPC contract. Deterministic handler tests
 alone do not establish native behavior. v0.4.0 bundles `@silmaril-security/sdk`
 1.0.0 with the same registered hooks as v0.3.7. For a reproducible installation,
-check out v0.4.0 and use Copilot CLI's supported local-directory form:
+check out v0.4.1 and use Copilot CLI's supported local-directory form:
 
 ```sh
 git clone https://github.com/Silmaril-Security/CopilotFirewallPlugin.git
 cd CopilotFirewallPlugin
-git checkout --detach v0.4.0
+git checkout --detach v0.4.1
 copilot plugin install .
 ```
 
@@ -37,7 +37,7 @@ SilmarilMacOS manages the private runtime configuration at `~/.copilot/silmaril-
 
 ### Install prerequisites and supported platforms
 
-These requirements apply to v0.4.0 and to the published v0.3.7 archive.
+These requirements apply to v0.4.1, v0.4.0, and v0.3.7.
 
 The packaged hook entries in `hooks/hooks.json` run `node ./dist/copilot-hook.js <event>` through the `bash` hook command field. Installing and using the plugin therefore requires:
 
