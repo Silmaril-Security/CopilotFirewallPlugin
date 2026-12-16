@@ -1,0 +1,19 @@
+{
+  "name": "silmaril-copilot",
+  "owner": {
+    "name": "Silmaril Security"
+  },
+  "plugins": [
+    {
+      "name": "silmaril-firewall",
+      "description": "Silmaril Firewall for GitHub Copilot CLI.",
+      "version": "0.4.0",
+      "source": {
+        "source": "github",
+        "repo": "Silmaril-Security/CopilotFirewallPlugin",
+        "sha": "a82f98e3ece4de1d34043837755c0a40422efcad",
+        "ref": "v0.4.0"
+      }
+    }
+  ]
+}

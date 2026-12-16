@@ -20,8 +20,19 @@ resume behavior against the checksum-pinned native 1.0.108 host. It also covers
 FIFO native queueing through the pinned public Copilot SDK
 `session.send({mode: "enqueue"})` JSON-RPC contract. Deterministic handler tests
 alone do not establish native behavior. v0.4.0 bundles `@silmaril-security/sdk`
-1.0.0 with the same registered hooks as v0.3.7. For a reproducible installation,
-check out v0.4.0 and use Copilot CLI's supported local-directory form:
+1.0.0 with the same registered hooks as v0.3.7.
+
+Register the [Silmaril marketplace](.github/plugin/marketplace.json) and install
+its v0.4.0 entry. The catalog pins the exact published source commit.
+
+```sh
+copilot plugin marketplace add Silmaril-Security/CopilotFirewallPlugin
+copilot plugin install silmaril-firewall@silmaril-copilot
+```
+
+[Direct local installs are deprecated](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/plugins-finding-installing#install-plugins).
+For local development on a host that still allows direct installs, use a
+detached checkout of the release:
 
 ```sh
 git clone https://github.com/Silmaril-Security/CopilotFirewallPlugin.git
@@ -29,9 +40,6 @@ cd CopilotFirewallPlugin
 git checkout --detach v0.4.0
 copilot plugin install .
 ```
-
-The repository install form follows the default branch; it does not pin the
-immutable release tag.
 
 SilmarilMacOS manages the private runtime configuration at `~/.copilot/silmaril-firewall.json`. `COPILOT_HOME` changes that directory, and `SILMARIL_CONFIG_PATH` selects another file. The plugin uses a file only when it is schema version 1, no larger than 64 KiB, a regular non-symlink file owned by the current user when a process uid is available, with no group or other permissions, and with typed values for the fields it sets. That file is the only configuration source, so `enabled: false` or missing credentials fail open without using `SILMARIL_*` variables. A missing file falls back to those variables, including `SILMARIL_ENABLED`. An invalid file fails open and does not use the environment. The plugin also fails open when the Firewall API is unavailable or the hook runtime hits an error. A failed evidence write does not undo a deny, replacement, or stop already chosen.
 
