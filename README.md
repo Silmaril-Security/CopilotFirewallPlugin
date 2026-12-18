@@ -10,9 +10,9 @@ Every classification whose `action` is not `allow` is a block candidate, whether
 
 ## Install
 
-Package version 0.4.0 installs from its immutable tag `v0.4.0`. Check the
+The marketplace currently installs v0.4.0. Check the
 repository's [GitHub Releases page](https://github.com/Silmaril-Security/CopilotFirewallPlugin/releases)
-for artifact availability. It targets the GitHub Copilot CLI 1.0.108
+for the availability of v0.4.1. The plugin targets the GitHub Copilot CLI 1.0.108
 `userPromptTransformed` contract.
 The recorded evidence from the disposable
 [`native-copilot`](docs/NATIVE_QUALIFICATION.md) CI job covers primary and
@@ -23,7 +23,7 @@ alone do not establish native behavior. v0.4.0 bundles `@silmaril-security/sdk`
 1.0.0 with the same registered hooks as v0.3.7.
 
 Register the [Silmaril marketplace](.github/plugin/marketplace.json) and install
-its v0.4.0 entry. The catalog pins the exact published source commit.
+the plugin. The catalog pins the exact published source commit.
 
 ```sh
 copilot plugin marketplace add Silmaril-Security/CopilotFirewallPlugin
@@ -32,12 +32,12 @@ copilot plugin install silmaril-firewall@silmaril-copilot
 
 [Direct local installs are deprecated](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/plugins-finding-installing#install-plugins).
 For local development on a host that still allows direct installs, use a
-detached checkout of the release:
+detached checkout once the v0.4.1 release tag is available:
 
 ```sh
 git clone https://github.com/Silmaril-Security/CopilotFirewallPlugin.git
 cd CopilotFirewallPlugin
-git checkout --detach v0.4.0
+git checkout --detach v0.4.1
 copilot plugin install .
 ```
 
@@ -45,7 +45,7 @@ SilmarilMacOS manages the private runtime configuration at `~/.copilot/silmaril-
 
 ### Install prerequisites and supported platforms
 
-These requirements apply to v0.4.0 and to the published v0.3.7 archive.
+These requirements apply to v0.4.1, v0.4.0, and v0.3.7.
 
 The packaged hook entries in `hooks/hooks.json` run `node ./dist/copilot-hook.js <event>` through the `bash` hook command field. Installing and using the plugin therefore requires:
 

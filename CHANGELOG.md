@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.1 - 2026-12-18
+
+- Ship the dated 0.4.0 changelog entry in the release archive.
+- Document marketplace installation separately from the local v0.4.1
+  checkout. The marketplace entry remains pinned to the published v0.4.0 commit.
+
 ## [0.4.0](https://github.com/Silmaril-Security/CopilotFirewallPlugin/releases/tag/v0.4.0) - 2026-12-01
 
 - Bundle `@silmaril-security/sdk` 1.0.0. It calls `/v2/classify` on the
