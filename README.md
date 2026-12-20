@@ -10,16 +10,15 @@ Every classification whose `action` is not `allow` is a block candidate, whether
 
 ## Install
 
-The marketplace currently installs v0.4.0. Check the
-repository's [GitHub Releases page](https://github.com/Silmaril-Security/CopilotFirewallPlugin/releases)
-for the availability of v0.4.1. The plugin targets the GitHub Copilot CLI 1.0.108
+The marketplace installs [v0.4.1](https://github.com/Silmaril-Security/CopilotFirewallPlugin/releases/tag/v0.4.1).
+The plugin targets the GitHub Copilot CLI 1.0.108
 `userPromptTransformed` contract.
 The recorded evidence from the disposable
 [`native-copilot`](docs/NATIVE_QUALIFICATION.md) CI job covers primary and
 resume behavior against the checksum-pinned native 1.0.108 host. It also covers
 FIFO native queueing through the pinned public Copilot SDK
 `session.send({mode: "enqueue"})` JSON-RPC contract. Deterministic handler tests
-alone do not establish native behavior. v0.4.0 bundles `@silmaril-security/sdk`
+alone do not establish native behavior. v0.4.1 bundles `@silmaril-security/sdk`
 1.0.0 with the same registered hooks as v0.3.7.
 
 Register the [Silmaril marketplace](.github/plugin/marketplace.json) and install
@@ -32,7 +31,7 @@ copilot plugin install silmaril-firewall@silmaril-copilot
 
 [Direct local installs are deprecated](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/plugins-finding-installing#install-plugins).
 For local development on a host that still allows direct installs, use a
-detached checkout once the v0.4.1 release tag is available:
+detached checkout of the same release:
 
 ```sh
 git clone https://github.com/Silmaril-Security/CopilotFirewallPlugin.git
